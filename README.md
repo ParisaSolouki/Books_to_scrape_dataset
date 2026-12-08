@@ -1,74 +1,99 @@
-# 📚 Books To Scrape – Multi-Page Web Scraper (Python)
+# 📚 Books to Scrape – Multi-Page Web Scraper
 
-A simple Python project that scrapes book data from multiple pages of  
-[BooksToScrape.com](https://books.toscrape.com/) using **BeautifulSoup** and **Pandas**.
+## 📌 Project Overview
 
-This project extends a single-page scraper to handle **multiple pages**.
+This mini project focuses on extracting, cleaning, and structuring book catalog data from multiple pages of [Books to Scrape](https://books.toscrape.com/) using Python, BeautifulSoup, and pandas.
+
+The project implements a multi-page web scraping workflow that transforms unstructured HTML content into a structured CSV dataset.
 
 ---
 
-## 🧠 Project Overview
+## 🧠 Key Techniques
 
-The goal of this project is to practice real-world web scraping by:
-- Looping through multiple pages
-- Understanding URL patterns
-- Extracting structured data from HTML
-- Cleaning simple text fields
-- Saving the final dataset into a CSV file
+- Multi-page web scraping
+- HTTP requests
+- HTML parsing
+- Pagination handling
+- Structured data extraction
+- Data cleaning and transformation
+- CSV export
 
-The code is intentionally kept **simple and beginner-friendly**.
+---
+
+## 🔍 Data Source
+
+- **Website:** [Books to Scrape](https://books.toscrape.com/)
+- **Data format:** HTML
+- **Collection method:** Multi-page web scraping
+
+The scraper supports a configurable page range, allowing data collection across multiple catalog pages.
 
 ---
 
 ## 📊 Data Extracted
 
-For each book across multiple pages, the scraper collects:
+For each book, the following fields are collected:
 
-- **Title** – Full book title  
-- **Price** – Book price (currency symbol removed)  
-- **Star Rating** – One, Two, Three, Four, Five  
-- **Availability** – Stock status (e.g. *In stock*)  
-- **Image** – Full image URL  
-- **Link** – Full book detail page URL  
-
----
-
-## 🧩 Technologies Used
-
-- Python 3  
-- requests  
-- BeautifulSoup (bs4)  
-- pandas  
+| Field | Description |
+|---|---|
+| Title | Full book title |
+| Price | Book price with the currency symbol removed |
+| Star Rating | Book rating from one to five stars |
+| Availability | Stock availability status |
+| Image | Full image URL |
+| Link | Full book detail page URL |
 
 ---
 
-## ⚙️ How It Works
+## 🛠 Tools & Technologies
 
-1. **Page Range Input**  
-   The user specifies a start and end page.
-
-2. **Send Requests**  
-   The script loops through pages and sends HTTP requests.
-
-3. **Parse HTML**  
-   BeautifulSoup parses each page’s HTML.
-
-4. **Extract Book Data**  
-   Each book is located inside `<article class="product_pod">`.
-
-5. **Store Results**  
-   All extracted data is stored in lists and converted to a DataFrame.
-
-6. **Save CSV**  
-   The final dataset is saved as `books_multi_page.csv`.
+- **Python** — Data extraction and processing
+- **requests** — HTTP requests
+- **BeautifulSoup** — HTML parsing and data extraction
+- **pandas** — Data preparation and CSV export
 
 ---
 
-## 📁 Project Structure
+## 🔄 Project Workflow
 
-```text
-books-to-scrape-multi-page/
-│
-├── books_scraper_multi_page.py
-├── books_multi_page.csv
-└── README.md
+### 1. Page Range Configuration
+
+Specify the start and end pages for data collection.
+
+### 2. Data Collection
+
+- Generate URLs for the selected catalog pages
+- Send HTTP requests to retrieve HTML content
+- Iterate through multiple pages
+
+### 3. HTML Parsing and Data Extraction
+
+- Parse HTML content using BeautifulSoup
+- Identify individual book elements
+- Extract book titles, prices, ratings, availability, and URLs
+
+### 4. Data Preparation
+
+- Clean extracted text fields
+- Remove currency symbols from prices
+- Construct complete image and product URLs
+- Convert extracted records into a pandas DataFrame
+
+### 5. Data Export
+
+Export the structured dataset to `books_multi_page.csv` for further analysis or processing.
+
+---
+
+## 📋 Project Summary
+
+This project demonstrates a multi-page web scraping workflow, from retrieving and parsing HTML content to preparing and exporting structured data.
+
+The resulting dataset can support further analysis of book pricing, ratings, and stock availability.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
